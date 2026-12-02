@@ -35,6 +35,12 @@ Examples in `example/`:
 - `multiple_triggers_example.dart`
 - `trigger_debounce_example.dart`
 
+## Learn more
+
+- **Samples** — runnable examples: [github.com/makemind-academy](https://github.com/makemind-academy)
+- **Lessons** — step-by-step courses: [academy.makemind.dev](https://academy.makemind.dev)
+- **Magazine** — articles and case studies: [makemind.dev](https://makemind.dev)
+
 ## Support
 
 - [Issue Tracker](https://github.com/app-appplayer/mcp_flow_runtime/issues)

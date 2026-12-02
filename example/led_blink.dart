@@ -49,15 +49,15 @@ void main() async {
         'steps': [
           // Toggle LED state
           {
-            'action': 'setState',
+            'action': 'stateSet',
             'params': {
-              'variable': 'led_state',
+              'key': 'led_state',
               'value': '=!led_state'
             }
           },
           // Write to GPIO
           {
-            'action': 'gpio.write',
+            'action': 'gpioWrite',
             'params': {
               'pin': 13,
               'value': '=led_state'
@@ -65,9 +65,9 @@ void main() async {
           },
           // Increment counter
           {
-            'action': 'setState',
+            'action': 'stateSet',
             'params': {
-              'variable': 'blink_count',
+              'key': 'blink_count',
               'value': '=blink_count + 1'
             }
           },

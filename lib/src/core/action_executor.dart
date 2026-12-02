@@ -152,7 +152,10 @@ class ActionExecutor {
         return _executeSystemGetInfo(action, context);
       case 'systemSetConfig':
         return _executeSystemSetConfig(action, context);
+      // `delay` is accepted by the validator as a spelling of `wait`; it
+      // validated and then had no branch, so the step failed at run time.
       case 'wait':
+      case 'delay':
         return _executeDelay(action, context);
       case 'waitUntil':
         return _executeWaitUntil(action, context);

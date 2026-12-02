@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.2] - 2026-12-02
+
+### Fixed
+- Stopping the runtime while a loop process is between iterations no longer
+  throws: the loop is not rescheduled once the runtime is stopping. It threw
+  `[SCHEDULER_ERROR] Scheduler not running` out of the iteration and ended the
+  program.
+- `delay` runs as `wait`. The validator accepted it and the executor had no
+  branch, so a validated step failed when it ran.
+- A failed `loadFlow` validation names its first error
+  (`Flow validation failed: <message>`); it gave only the count, written twice.
+- `example/led_blink.dart` uses the action names and parameters the runtime
+  reads (`stateSet` with `key`, `gpioWrite`); it was rejected by validation.
+
+### Changed
+- `mcp_bundle` floor raised to `^0.4.16` (expression integer literals are integers).
+- README links to samples, lessons and the magazine.
+
 ## [0.2.1] - 2026-05-23 - mcp_bundle 0.4.0 cascade
 
 ### Changed (cascade)

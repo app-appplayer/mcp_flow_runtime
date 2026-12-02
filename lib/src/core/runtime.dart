@@ -205,7 +205,7 @@ class McpFlowRuntime {
           path: e.path,
         )).toList();
         throw FlowValidationError(
-          'Flow validation failed with ${errors.length} errors (${errors.length} error(s))',
+          'Flow validation failed: ${errors.first.message}',
           errors: flowErrors,
         );
       }
@@ -1479,10 +1479,14 @@ class McpFlowRuntime {
           // Stop watchdog monitoring on successful completion
           _processWatchdog?.stopMonitoring(process.id);
 
-          // Handle loop processes
+          // Handle loop processes. A loop whose iteration ends after the
+          // runtime began stopping is not scheduled again: the scheduler is
+          // gone, and rescheduling threw out of the iteration.
           if (process.loop && instance.state == ProcessState.ready) {
-            // Check if the process has been stopped
-            if (!_stoppedProcesses.contains(process.id)) {
+            if (_status == RuntimeStatus.stopping ||
+                _status == RuntimeStatus.stopped) {
+              _logger.fine('Runtime stopping; loop ${process.id} not rescheduled');
+            } else if (!_stoppedProcesses.contains(process.id)) {
               // Re-schedule the looping process
               await _scheduleProcess(process, args: args);
               _logger.fine('Re-scheduled looping process: ${process.id}');
